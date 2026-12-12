@@ -83,20 +83,15 @@ def resize_image(im, width, height, resize_mode=1):
         src_w = width if ratio < src_ratio else im.width * height // im.height
         src_h = height if ratio >= src_ratio else im.height * width // im.width
 
-        resized = resize(im, src_w, src_h)
-        res = Image.new("RGB", (width, height))
-        res.paste(resized, box=(width // 2 - src_w // 2, height // 2 - src_h // 2))
-
-        if ratio < src_ratio:
-            fill_height = height // 2 - src_h // 2
-            if fill_height > 0:
-                res.paste(resized.resize((width, fill_height), box=(0, 0, width, 0)), box=(0, 0))
-                res.paste(resized.resize((width, fill_height), box=(0, resized.height, width, resized.height)), box=(0, fill_height + src_h))
-        elif ratio > src_ratio:
-            fill_width = width // 2 - src_w // 2
-            if fill_width > 0:
-                res.paste(resized.resize((fill_width, height), box=(0, 0, 0, height)), box=(0, 0))
-                res.paste(resized.resize((fill_width, height), box=(resized.width, 0, resized.width, height)), box=(fill_width + src_w, 0))
+        src_w, src_h = max(1, src_w), max(1, src_h)
+        resized = resize(im, src_w, src_h).convert("RGB")
+        left = width // 2 - src_w // 2
+        top = height // 2 - src_h // 2
+        return np.pad(
+            np.asarray(resized),
+            ((top, height - src_h - top), (left, width - src_w - left), (0, 0)),
+            mode="edge",
+        )
 
     return np.array(res)
 
