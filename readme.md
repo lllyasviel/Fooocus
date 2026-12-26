@@ -113,7 +113,7 @@ See also the common problems and troubleshoots [here](troubleshoot.md).
 
 | Colab | Info
 | --- | --- |
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lllyasviel/Fooocus/blob/main/fooocus_colab.ipynb) | Fooocus Official
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/romers352/Fooocus/blob/main/fooocus_colab.ipynb) | This fork
 
 In Colab, you can add `--preset anime` or `--preset realistic` to the end of the last line for Fooocus Anime/Realistic Edition.
 
