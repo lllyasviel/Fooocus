@@ -150,10 +150,8 @@ addObserverIfDesiredNodeAvailable(".toast-wrap", function(added) {
     added.forEach(function(element) {
          if (element.innerText.includes("Connection errored out.")) {
              window.setTimeout(function() {
-                document.getElementById("reset_button").classList.remove("hidden");
-                document.getElementById("generate_button").classList.add("hidden");
-                document.getElementById("skip_button").classList.add("hidden");
-                document.getElementById("stop_button").classList.add("hidden");
+                // on the page itself, because Gradio rewrites the classes of its buttons at every redraw
+                document.body.classList.add("connection_lost");
             });
          }
     });
@@ -169,7 +167,7 @@ document.addEventListener('keydown', function(e) {
     if(isModifierKey && isEnterKey) {
         const generateButton = gradioApp().querySelector('button:not(.hidden)[id=generate_button]');
         if (generateButton) {
-            generateButton.click();
+            studio_generate();
             e.preventDefault();
             return;
         }

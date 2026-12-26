@@ -6,7 +6,7 @@ function refresh_grid() {
 
     if (gridContainer) if (final_gallery) {
         let rect = final_gallery.getBoundingClientRect();
-        let cols = Math.ceil((rect.width - 16.0) / rect.height);
+        let cols = Math.ceil((rect.width - 16.0) / window.main_viewer_height);
         if (cols < 2) cols = 2;
         gridContainer.style.setProperty('--grid-cols', cols);
     }
@@ -20,10 +20,10 @@ function refresh_grid_delayed() {
 }
 
 function resized() {
-    let windowHeight = window.innerHeight - 260;
+    let windowHeight = window.innerHeight - 300;
     let elements = document.getElementsByClassName('main_view');
 
-    if (windowHeight > 745) windowHeight = 745;
+    windowHeight = Math.min(Math.max(windowHeight, 320), 1100);
 
     for (let i = 0; i < elements.length; i++) {
         elements[i].style.height = windowHeight + 'px';

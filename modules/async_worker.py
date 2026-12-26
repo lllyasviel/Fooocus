@@ -20,6 +20,10 @@ class AsyncTask:
         self.last_stop = False
         self.processing = False
 
+        self.label = None  # caption for the results, when one click makes several different pictures
+        self.prepare = None  # called right before the task runs, with the pictures that were finished so far
+        self.seamless = False  # make a picture that repeats without visible edges
+
         self.performance_loras = []
 
         if len(args) == 0:
@@ -179,6 +183,7 @@ def worker():
     import copy
     import cv2
     import modules.default_pipeline as pipeline
+    from modules.seamless import seamless
     import modules.core as core
     import modules.flags as flags
     import modules.patch
@@ -292,24 +297,26 @@ def worker():
                     positive_cond, negative_cond = core.apply_controlnet(
                         positive_cond, negative_cond,
                         pipeline.loaded_ControlNets[cn_path], cn_img, cn_weight, 0, cn_stop)
-        imgs = pipeline.process_diffusion(
-            positive_cond=positive_cond,
-            negative_cond=negative_cond,
-            steps=steps,
-            switch=switch,
-            width=width,
-            height=height,
-            image_seed=task['task_seed'],
-            callback=callback,
-            sampler_name=async_task.sampler_name,
-            scheduler_name=final_scheduler_name,
-            latent=initial_latent,
-            denoise=denoising_strength,
-            tiled=tiled,
-            cfg_scale=async_task.cfg_scale,
-            refiner_swap_method=async_task.refiner_swap_method,
-            disable_preview=async_task.disable_preview
-        )
+        with seamless(async_task.seamless, pipeline.final_unet, pipeline.final_vae,
+                      pipeline.final_refiner_unet, pipeline.final_refiner_vae):
+            imgs = pipeline.process_diffusion(
+                positive_cond=positive_cond,
+                negative_cond=negative_cond,
+                steps=steps,
+                switch=switch,
+                width=width,
+                height=height,
+                image_seed=task['task_seed'],
+                callback=callback,
+                sampler_name=async_task.sampler_name,
+                scheduler_name=final_scheduler_name,
+                latent=initial_latent,
+                denoise=denoising_strength,
+                tiled=tiled,
+                cfg_scale=async_task.cfg_scale,
+                refiner_swap_method=async_task.refiner_swap_method,
+                disable_preview=async_task.disable_preview
+            )
         del positive_cond, negative_cond  # Save memory
         if inpaint_worker.current_task is not None:
             imgs = [inpaint_worker.current_task.post_process(x) for x in imgs]

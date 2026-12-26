@@ -22,6 +22,45 @@ For those interested in utilizing newer models such as **Flux**, we recommend ex
 
 Again, recently many fake websites exist on Google when you search “fooocus”. Do **NOT** get Fooocus from those websites – this page is the only official source of Fooocus. We never have any website like such as “fooocus.com”, “fooocus.net”, “fooocus.co”, “fooocus.ai”, “fooocus.org”, “fooocus.pro”, “fooocus.one”. Those websites are ALL FAKE. **They have ABSOLUTLY no relationship to us. Fooocus is a 100% non-commercial offline open-source software.**
 
+# Studio (this fork)
+
+This fork has a new interface with five pages: Create, Projects, Make, Photo editor and History. It works on a computer and on a phone.
+
+**Create**
+
+- 24 looks with pictures, a prompt builder, "Surprise me", saved prompts and several prompts at once
+- Compare looks: one image in each look you tick, all with the same seed
+- Start from an image: make variations, upscale, fix face and hands, edit part of it, erase something, extend the edges, new background, use as reference, blend images
+- Run one action on many images, draw a sketch and turn it into an image, remove a background, describe an image as a prompt
+- The buttons under a result start the next step from that image
+- Models as cards (all-round, photo, anime and more), or paste a Civitai or Hugging Face link to add your own model or LoRA
+- Write or speak in your own language, it becomes an English prompt. This downloads a translation model once (about 900 MB, NLLB-200, licence CC BY-NC 4.0: not for commercial use). Speaking needs Chrome or Edge.
+- Mix choices into many pictures: `a {red|blue} car {at dawn|at night}` makes one image for every combination
+- Seamless patterns, with a preview of the pattern repeated
+- Save the settings of an image as your own look
+- Keep adding work while images are being made, change the order or remove what waits
+
+**Projects**
+
+- Save characters, places and things once, with a picture and a few words. Write `@Name` in a prompt and the picture follows them, so they stay alike from picture to picture. A slider sets how closely.
+- "Carry on from the last picture" keeps the surroundings from picture to picture
+- "Continue working" brings back the prompt, look and settings you stopped with. Every image, note and story stays in its project.
+
+**Make**
+
+- Designs: YouTube thumbnail, Instagram post, posters, book cover, banner, logo, sticker and more. The words stay editable layers.
+- Product photos: one photo of your product on many backgrounds
+- Story and comic: one scene per line becomes a comic page, picture book, storyboard or long strip, also as PDF
+- Settings test: the same prompt with different models, looks, quality and strength in one labelled grid
+
+**Photo editor** (works without the AI models): drag to crop, turn, straighten, light and colour, filters, layers you can drag (texts, logos, stickers, shapes), frames, collages, and saving as png, jpeg or webp in the size you need
+
+**History**: search, favourites, albums, notes, select many images at once, reuse the settings of an old image, delete with undo, ZIP download and contact sheet
+
+Press `?` for the keyboard shortcuts and to turn on a message when your images are ready.
+
+On Colab, tick `save_to_drive` to keep your images in Google Drive. The original Fooocus controls are still there under "All image tools", "Enhance" and "Settings".
+
 # Features
 
 Below is a quick list using Midjourney's examples:
